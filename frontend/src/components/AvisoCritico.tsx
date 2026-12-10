@@ -2,11 +2,10 @@
  *
  * Tarjeta fija para supervisión y administración: aparece cuando llega un
  * hallazgo crítico que la cuenta no ha visto. "Ver en Gerencia" lleva al panel;
- * "Entendido" lo descarta. Mientras hay aviso, el título de la pestaña lleva la
- * cuenta, para quien tiene la app abierta en otra pestaña del computador.
+ * "Entendido" lo descarta.
  */
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { FindingDto } from '@terreno/shared'
 import { Boton } from './ui'
 import { useEstado } from '../lib/store'
@@ -22,7 +21,6 @@ export function AvisoCritico() {
   const habilitado = !!usuario && ROLES_AVISO_CRITICO.includes(usuario.rol)
   const ambito = habilitado ? { tenantId: usuario.tenantId, id: usuario.id, siteId: faenaDelAviso(usuario) } : null
   const ambitoId = ambito ? `${ambito.tenantId}:${ambito.id}:${ambito.siteId ?? '*'}` : null
-  const tituloBase = useRef(typeof document !== 'undefined' ? document.title : '')
 
   const revisar = useCallback(async () => {
     if (!ambito || !navigator.onLine) return
@@ -33,7 +31,7 @@ export function AvisoCritico() {
   useEffect(() => {
     setNuevos([])
     if (!ambitoId) return
-    void revisar()
+    // La primera consulta la hace el efecto de la señal (corre al montar).
     const t = window.setInterval(() => {
       if (document.visibilityState === 'visible') void revisar()
     }, CADA_MS)
@@ -47,19 +45,10 @@ export function AvisoCritico() {
     }
   }, [ambitoId, revisar])
 
-  /* Al volver la señal se consulta de inmediato. */
+  /* Al montar, al cambiar de cuenta o faena y al volver la señal. */
   useEffect(() => {
     if (online) void revisar()
   }, [online, revisar])
-
-  /* "(2) Terreno Conectado" mientras hay avisos sin ver. */
-  useEffect(() => {
-    const base = tituloBase.current
-    document.title = nuevos.length > 0 ? `(${nuevos.length}) ${base}` : base
-    return () => {
-      document.title = base
-    }
-  }, [nuevos.length])
 
   const descartar = async (irAGerencia: boolean) => {
     if (!ambito) return
