@@ -29,6 +29,7 @@ import { EASE } from '../lib/motion'
 import { useMedia } from '../lib/useMedia'
 import { agruparSecciones, modoNavegacion, repartirSecciones } from '../lib/nav-telefono'
 import { MenuLateralCajon, MenuLateralFijo, type GrupoMenu } from './MenuLateral'
+import { AvisoCritico } from './AvisoCritico'
 import type { Rol } from '../lib/types'
 
 const NAV: Array<{ id: Pantalla; label: string; roles: Rol[]; icono: ReactNode }> = [
@@ -442,6 +443,9 @@ export function Shell({ children }: { children: ReactNode }) {
           etiqueta={modo === 'barra' ? 'Más secciones' : 'Menú'}
         />
       )}
+
+      {/* ── Hallazgo crítico nuevo (TSK-DOM-010, FR-035): supervisión y admin. */}
+      <AvisoCritico />
 
       {/* ── Aviso de salida (TSK-OFF-008) ─────────────────────────────────
           Se pulsó Atrás en la primera pantalla: se avisa antes de cerrar. */}

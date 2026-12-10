@@ -1,7 +1,7 @@
 # TASKS — Ajustes desde terreno
 
-**Versión:** 1.14.0 · **Fecha:** 2026-11-18 · **Autor:** Daniel Ávila (con IA)
-**Origen:** prueba en terreno con el teléfono (inspección trabada en la cola) · **Requisitos:** FR-005, FR-010, FR-012, FR-024, FR-056, FR-064, FR-067, FR-069, NFR-05, NFR-12
+**Versión:** 1.15.0 · **Fecha:** 2026-12-10 · **Autor:** Daniel Ávila (con IA)
+**Origen:** prueba en terreno con el teléfono (inspección trabada en la cola) · **Requisitos:** FR-005, FR-010, FR-012, FR-024, FR-056, FR-064, FR-067, FR-069, FR-071, NFR-05, NFR-12
 
 > **Regla (Artículo II):** cada task referencia al menos un ID de requisito; cada commit referencia al menos un task.
 
@@ -23,6 +23,7 @@
 | TSK-REP-017 | "Ver" en Gerencia lleva al panel de revisión también en el teléfono (#297; el commit b7d84bc citó TSK-REP-016 por error) | FR-031 | TSK-REP-015 | Al abrir otra inspección el panel baja a la vista bajo la barra superior y toma el foco (sin animación si se pide menos movimiento); no vuelve a desplazar al llegar el detalle ni al revisar. Verificado a 375 px con 36 inspecciones | ✅ Hecho |
 | TSK-REP-018 | Estado y Gestionar en una sola columna en la tarjeta de hallazgo de Gerencia (#302, Raúl González; el commit del PR #303 citó TSK-REP-017, que ya estaba tomado) | FR-040 | TSK-REP-016 | El selector de estado queda sobre "Gestionar" (con borde visible) en la columna derecha y la descripción gana ancho; abrir y cancelar no cambia responsable, plazo ni nota. PR #303 validado a 375 y 1280 px | ✅ Hecho |
 | TSK-REP-019 | Gerencia más simple: filtros junto a lo que filtran, un solo bloque de hallazgos, ficha móvil, detalle de inspección en su misma ficha, botones con borde y bitácora filtrable (#304, alcance de Raúl González; su issue citaba TSK-REP-018, ya tomado) | FR-040, FR-041, FR-044, FR-063 | TSK-REP-018 | Arriba sólo queda Faena; severidad en botones en Hallazgos y autor en Inspecciones y Bitácora. Sin bloque "Hallazgos" repetido. En 375 px la descripción usa todo el ancho. "Ver" despliega y pliega en la ficha sin saltos. Ningún botón sin marco. La bitácora filtra por etiqueta y autor en el servidor y cambia total y paginación | ✅ Hecho |
+| TSK-DOM-010 | Aviso en la app de un hallazgo crítico nuevo para administración y supervisión (#310) | FR-071, FR-035 | TSK-DOM-008 | El `tenant_admin` ve los críticos de todas las faenas y el `supervisor` los de su faena, con la app abierta y con señal (al abrir, cada 30 s y al volver); descripción, faena, autor y "Ver en Gerencia"; descartado no vuelve; la primera consulta no avisa del historial; terreno y plataforma no consultan. `frontend/test/avisos-criticos.test.ts` verde | 🔄 En curso |
 
 ## Control de cambios
 
@@ -51,3 +52,4 @@
 | 1.12.0 | 2026-11-16 | Se agrega y cierra TSK-REP-019 (Gerencia más simple, #304) | Daniel Ávila (con IA) |
 | 1.13.0 | 2026-11-18 | Se agrega y cierra TSK-OFF-025 (Lighthouse estable y sobre 80) | Daniel Ávila (con IA) |
 | 1.14.0 | 2026-11-18 | Se agrega y cierra TSK-DEMO-003 (`--continuar` del script de demostración) | Daniel Ávila (con IA) |
+| 1.15.0 | 2026-12-10 | Se agrega TSK-DOM-010 (aviso de hallazgo crítico, FR-071) | Daniel Ávila (con IA) |
